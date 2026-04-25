@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Kiwi - 자연이 선사하는 붉은 보석</title>
+    <meta name="description" content="위키피디아가 인정한 키위의 놀라운 영양 성분과 루비레드키위만의 압도적인 맛을 만나보세요.">
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ruby: '#9e1b32',
+                        emerald: '#00b159',
+                        gold: '#ffc425',
+                        dark: '#0d0d0d',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-dark text-gray-100 antialiased selection:bg-ruby selection:text-white">
+
+    <!-- Background Decorative Elements -->
+    <div class="bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10 transition-all duration-500" id="main-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i data-lucide="gem" class="text-ruby w-8 h-8"></i>
+                <span class="text-2xl font-black tracking-tighter text-gradient-ruby uppercase">Ruby Kiwi</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-10 font-medium text-sm tracking-widest uppercase">
+                <a href="#home" class="hover:text-ruby transition-colors">홈페이지</a>
+                <a href="#benefits" class="hover:text-ruby transition-colors">제품 스토리</a>
+                <a href="#nutrition" class="hover:text-ruby transition-colors">영양 정보</a>
+                <a href="#contact" class="hover:text-ruby transition-colors">문의</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:block bg-ruby hover:bg-ruby/80 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all">
+                    지금 문의하기
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden text-white" id="menu-toggle">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full glass border-b border-white/10 py-6 px-6 flex flex-col gap-4 animate-fadeIn">
+            <a href="#home" class="text-lg font-bold hover:text-ruby transition-colors">홈페이지</a>
+            <a href="#benefits" class="text-lg font-bold hover:text-ruby transition-colors">제품 스토리</a>
+            <a href="#nutrition" class="text-lg font-bold hover:text-ruby transition-colors">영양 정보</a>
+            <a href="#contact" class="text-lg font-bold hover:text-ruby transition-colors">문의</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative pt-32 pb-20 px-6 overflow-hidden min-h-screen flex items-center">
+        <!-- Content remains the same -->
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="z-10 text-center lg:text-left space-y-8">
+                <div class="inline-flex items-center gap-2 bg-ruby/10 border border-ruby/20 px-4 py-2 rounded-full text-ruby text-xs font-bold uppercase tracking-widest animate-pulse">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    시즌 한정 판매 중
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black leading-none tracking-tighter">
+                    THE <span class="text-gradient-ruby">RED</span><br>REVOLUTION
+                </h1>
+                <p class="text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    단순한 과일을 넘어선 자연의 정수. 위키피디아가 주목한 키위의 영양에 루비레드키위만의 치명적인 달콤함을 더했습니다.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#benefits" class="w-full sm:w-auto bg-white text-dark px-10 py-4 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 text-center">
+                        장점 확인하기
+                    </a>
+                    <div class="flex items-center gap-4 text-sm font-medium text-gray-500">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full border-2 border-dark bg-emerald flex items-center justify-center text-[10px] text-white">A+</div>
+                            <div class="w-8 h-8 rounded-full border-2 border-dark bg-ruby flex items-center justify-center text-[10px] text-white">Red</div>
+                            <div class="w-8 h-8 rounded-full border-2 border-dark bg-gold flex items-center justify-center text-[10px] text-dark">Top</div>
+                        </div>
+                        <span>1,000+ 만족 리뷰</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute inset-0 bg-ruby/20 blur-[100px] rounded-full group-hover:bg-ruby/30 transition-all"></div>
+                <img src="assets/hero.png" alt="Ruby Red Kiwi" class="relative z-10 w-full max-w-2xl mx-auto rounded-[3rem] shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-700 parallax-item">
+            </div>
+        </div>
+    </header>
+
+    <!-- Benefits Section (Icons & Descriptions) -->
+    <section id="benefits" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-6 uppercase">Why <span class="text-ruby">Kiwifruit?</span></h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">과학적으로 입증된 키위의 놀라운 효능, 루비레드키위로 더 맛있게 즐기세요.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1: Vitamin C -->
+                <div class="glass-card p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-ruby/10 rounded-2xl flex items-center justify-center text-ruby mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">비타민 C의 제왕</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        오렌지보다 높은 밀도의 비타민 C를 함유하여 면역력 강화와 피부 콜라겐 생성을 강력하게 돕습니다.
+                    </p>
+                </div>
+
+                <!-- Benefit 2: Actinidin -->
+                <div class="glass-card p-8 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-emerald/10 rounded-2xl flex items-center justify-center text-emerald mb-6">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">천연 소화제 '액티니딘'</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        키위 특유의 단백질 분해 효소가 육류 섭취 후 소화를 돕고 더부룩함을 완화해 줍니다.
+                    </p>
+                </div>
+
+                <!-- Benefit 3: Fiber -->
+                <div class="glass-card p-8 rounded-3xl reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center text-gold mb-6">
+                        <i data-lucide="leaf" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">풍부한 식이섬유</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        수용성/불용성 식이섬유가 모두 풍부하여 장 건강을 개선하고 혈당 조절에 기여합니다.
+                    </p>
+                </div>
+
+                <!-- Benefit 4: Antioxidants -->
+                <div class="glass-card p-8 rounded-3xl reveal" style="transition-delay: 400ms;">
+                    <div class="w-14 h-14 bg-ruby/10 rounded-2xl flex items-center justify-center text-ruby mb-6">
+                        <i data-lucide="heart" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">강력한 항산화 성분</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        루비레드 특유의 안토시아닌과 폴리페놀이 세포 노화를 방지하고 심혈관 건강을 지켜줍니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Detail Section -->
+    <section id="nutrition" class="py-32 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-emerald/20 blur-3xl rounded-full"></div>
+                    <img src="assets/slices.png" alt="Nutrition" class="rounded-[2rem] shadow-2xl relative z-10 hover:scale-[1.02] transition-transform duration-500">
+                </div>
+            </div>
+            <div class="space-y-10 reveal">
+                <h2 class="text-4xl font-black uppercase tracking-tight">The <span class="text-emerald">Science</span> of Sweetness</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="text-3xl font-black text-ruby shrink-0">17+</div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-2">프리미엄 당도 (Brix)</h4>
+                            <p class="text-gray-500 text-sm">일반 키위보다 훨씬 높은 당도로 신맛에 예민한 아이들도 즐겁게 먹을 수 있습니다.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="text-3xl font-black text-emerald shrink-0">49</div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-2">낮은 혈당 지수 (GI)</h4>
+                            <p class="text-gray-500 text-sm">단맛은 강하지만 혈당 지수가 낮아 건강 관리를 하는 분들도 안심하고 섭취 가능합니다.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="text-3xl font-black text-gold shrink-0">100%</div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-2">Natural Non-GMO</h4>
+                            <p class="text-gray-500 text-sm">유전자 조작 없이 자연 교배만으로 얻어낸 기적 같은 품종입니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-dark">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4 uppercase">Let's <span class="text-ruby">Talk</span></h2>
+                <p class="text-gray-500">루비레드키위에 대해 궁금한 점이 있으신가요? 지금 바로 문의해 주세요.</p>
+            </div>
+            
+            <form class="glass p-8 md:p-12 rounded-[2.5rem] border border-white/10 space-y-6 reveal">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-gray-400 px-2">성함</label>
+                        <input type="text" placeholder="홍길동" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-ruby transition-colors text-white">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-gray-400 px-2">이메일</label>
+                        <input type="email" placeholder="example@rubykiwi.com" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-ruby transition-colors text-white">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-gray-400 px-2">메시지</label>
+                    <textarea rows="4" placeholder="문의하실 내용을 입력해 주세요." class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-ruby transition-colors text-white resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-ruby hover:bg-ruby/80 text-white py-5 rounded-2xl font-bold uppercase tracking-widest transition-all hover:shadow-lg active:scale-[0.98]">
+                    메시지 보내기
+                </button>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- Season Section -->
+    <section id="season" class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto glass rounded-[3rem] p-12 md:p-24 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-ruby/20 to-transparent"></div>
+            <div class="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 reveal">
+                    <h2 class="text-5xl font-black uppercase tracking-tighter leading-none">April is<br><span class="text-ruby">Ruby Season</span></h2>
+                    <p class="text-gray-400 leading-relaxed text-lg font-light">
+                        일 년 중 단 몇 주만 허락되는 특별한 만남. 루비레드키위는 가장 신선한 4월에만 수확되어 여러분의 식탁으로 배달됩니다. 지금 이 기회를 놓치지 마세요.
+                    </p>
+                    <button class="bg-ruby hover:bg-ruby/80 text-white px-12 py-5 rounded-2xl font-bold uppercase tracking-widest transition-all hover:shadow-[0_0_30px_rgba(158,27,50,0.5)]">
+                        지금 예약 주문
+                    </button>
+                </div>
+                <div class="reveal">
+                    <img src="assets/nature.png" alt="Harvest" class="rounded-3xl shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-white/5 text-center">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex items-center justify-center gap-2 mb-10">
+                <i data-lucide="gem" class="text-ruby w-6 h-6"></i>
+                <span class="text-xl font-black tracking-tighter uppercase">Ruby Kiwi</span>
+            </div>
+            <p class="text-gray-600 text-sm uppercase tracking-widest font-bold">Nature's Most Beautiful Taste</p>
+            <div class="flex justify-center gap-8 text-gray-500">
+                <i data-lucide="instagram" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+                <i data-lucide="twitter" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+                <i data-lucide="facebook" class="w-5 h-5 hover:text-white cursor-pointer"></i>
+            </div>
+            <p class="text-gray-700 text-xs mt-10">&copy; 2026 Ruby Kiwi Premium Selection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
